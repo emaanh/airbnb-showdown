@@ -19,7 +19,7 @@
   <div class="stack-10">
     <div class="eyebrow">Mar 5–7, 2027 · <span id="place-count">11</span> places</div>
     <h1 class="display">Help pick the retreat house</h1>
-    <p class="lede">You'll see two places at a time. Pick the one you'd rather stay at. <span id="min-count">25</span> matchups, about 4 minutes.</p>
+    <p class="lede">Tap a photo to explore. Tap “Stay here” to vote and move to the next pair. <span id="min-count">25</span> matchups, about 4 minutes.</p>
   </div>
   <form id="join-form" class="join-form">
     <label for="voter-name">Your name</label>
@@ -33,15 +33,15 @@
 <section id="screen-match" class="screen" hidden>
   <header class="topbar">
     <div class="topbar-row">
-      <div class="eyebrow" id="progress-label">Matchup 1 of 25</div>
+      <div class="eyebrow" id="progress-label" aria-live="polite">1 / 25</div>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
       <button type="button" class="btn-text" id="undo-btn" disabled>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>
         Undo
       </button>
     </div>
-    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
   </header>
-  <h1 class="display question">Where would you rather stay?</h1>
+  <h1 class="display question" tabindex="-1">Where would you rather stay?</h1>
   <div class="cards" id="cards"></div>
 </section>
 
@@ -53,8 +53,9 @@
     <p class="lede">See your top three now or refine your results with <span id="bonus-count">10</span> bonus picks.</p>
   </div>
   <div class="stack-10">
-    <button type="button" class="btn btn-primary" id="keep-going-btn">Do the bonus picks</button>
-    <button type="button" class="btn btn-outline" id="im-done-btn">See my top three</button>
+    <button type="button" class="btn btn-primary" id="im-done-btn">See my top three</button>
+    <button type="button" class="btn btn-outline" id="keep-going-btn">Do the bonus picks</button>
+    <button type="button" class="btn-text undo-last">Undo last pick</button>
   </div>
 </section>
 
@@ -66,6 +67,7 @@
     <h2>Your top three</h2><div id="results"></div><p class="lede" id="done-note">You can close this tab.</p>
   </div>
   <button type="button" class="btn btn-outline" id="more-btn">Do the bonus picks</button>
+  <button type="button" class="btn-text undo-last">Undo last pick</button>
 </section>
 
 <!-- Photo gallery (masonry) -->

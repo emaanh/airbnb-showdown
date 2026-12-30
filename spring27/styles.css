@@ -166,3 +166,21 @@ a { color: var(--ink); }
   .location {font-size:11px}
   .btn-pick {padding:0 10px;font-size:13px}
 }
+
+.topbar-row {gap:16px}
+#progress-label {color:var(--ink);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.bar {flex:1}
+.bar-fill {border-radius:inherit}
+.btn-pick::after {content:' →'}
+.card.is-picked .btn-pick::after {content:none}
+.card.is-picked .btn-pick {background:#f6dd94;color:var(--ink);border-color:transparent}
+.cards.is-busy .card:not(.is-picked) {opacity:.55}
+.undo-last {justify-content:center;color:var(--muted)}
+.btn-text {min-width:44px}
+@media (max-width:600px) {
+  .cards {gap:clamp(14px,3svh,30px)}
+  .btn-pick {min-width:104px}
+  #screen-match {padding-top:4px}
+  .location {font-variant-numeric:tabular-nums}
+}
+.question:focus {outline:none}

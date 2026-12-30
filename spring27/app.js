@@ -122,6 +122,11 @@
   function show(name) {
     screens.forEach(function (s) { $('screen-' + s).hidden = s !== name; });
     window.scrollTo(0, 0);
+    if (name === 'match') document.querySelector('.question').focus({preventScroll:true});
+    if (name === 'milestone' || name === 'done') {
+      var last = state.history[state.history.length - 1];
+      $('screen-' + name).querySelector('.undo-last').textContent = 'Undo ' + BY_ID[last.winner].label;
+    }
   }
 
   function photoUrl(path, w) { return path + (path.includes('muscache.com') ? '?im_w=' + w : '?impolicy=resizecrop&ra=fit&rw=' + w); }
@@ -159,7 +164,7 @@
       el('h2', { class: 'label', text: l.label }),
       el('div', { class: 'where', text: l.distance || l.category }),
       el('ul', { class: 'highlights' }, l.highlights.map(text => el('li', { text }))),
-      el('button', { type: 'button', class: 'btn btn-pick', text: 'Stay here →',
+      el('button', { type: 'button', class: 'btn btn-pick', text: 'Stay here',
         'aria-label': 'Stay here: ' + l.label, onclick: function () { pick(id, card); } })
     ]);
     return card;
@@ -169,11 +174,14 @@
     var done = state.history.length;
     var inBonus = done >= MIN;
     $('progress-label').textContent = inBonus
-      ? 'Bonus round · ' + (done - MIN + 1) + ' of ' + BONUS
-      : 'Matchup ' + (done + 1) + ' of ' + MIN;
+      ? 'Bonus ' + (done - MIN + 1) + ' / ' + BONUS
+      : (done + 1) + ' / ' + MIN;
     $('bar-fill').style.width = (inBonus ? (done - MIN + 1) / BONUS : (done + 1) / MIN) * 100 + '%';
     $('undo-btn').disabled = done === 0;
+    var undoLabel = done ? 'Undo ' + BY_ID[state.history[done-1].winner].label : 'Undo';
+    $('undo-btn').setAttribute('aria-label', undoLabel);
     var cards = $('cards');
+    cards.inert = false;
     cards.classList.remove('is-busy');
     cards.innerHTML = '';
     cards.appendChild(renderCard(state.current.left, 'left'));
@@ -194,7 +202,7 @@
   }
 
   function pick(winner, cardEl) {
-    if (state.busy) return;
+    if (state.busy || !cardEl.isConnected) return;
     state.busy = true;
     var c = state.current;
     var loser = winner === c.left ? c.right : c.left;
@@ -209,7 +217,9 @@
       loser_id: loser, loser_label: BY_ID[loser].label,
       n: state.history.length, ua: navigator.userAgent
     });
+    cardEl.querySelector('.btn-pick').textContent = '✓ Picked';
     cardEl.classList.add('is-picked');
+    $('cards').inert = true;
     $('cards').classList.add('is-busy');
     setTimeout(function () {
       state.busy = false;
@@ -222,18 +232,22 @@
       } else {
         goToNext();
       }
-    }, 280);
+    }, 400);
   }
 
   function undo() {
     if (state.busy || !state.history.length) return;
     var last = state.history.pop();
+    if (state.history.length < MIN) {
+      state.milestoneShown = false;
+      save('spring27.milestone.' + state.voter.toLowerCase(), false);
+    }
     save(histKey(), state.history);
     send({ action: 'undo', vote_id: last.vote_id, voter: state.voter });
     state.current = { left: last.left, right: last.right };
     renderMatch();
     show('match');
-    toast('Undone. Pick again.');
+    save('spring27.current.' + state.voter.toLowerCase(), state.current);
   }
 
   function start(name) {
@@ -394,7 +408,7 @@
     var name = $('voter-name').value.trim();
     if (name && (API || PREVIEW)) start(name);
   });
-  $('undo-btn').addEventListener('click', undo);
+  document.querySelectorAll('#undo-btn, .undo-last').forEach(btn => btn.addEventListener('click', undo));
   function continueBonus() { if (state.history.length >= MAX) finish(); else goToNext(); }
   $('keep-going-btn').addEventListener('click', continueBonus);
   $('im-done-btn').addEventListener('click', finish);
