@@ -147,7 +147,7 @@
       var cue = el('span', { class: 'hover-cue', 'aria-hidden': 'true', text: 'View all ' + l.photos.length + ' photos' });
       var tile = el('button', {
         type: 'button',
-        'aria-label': 'View all ' + l.photos.length + ' photos',
+        'aria-label': l.label + (i === 1 ? ' living room' : ' photo ' + (i + 1)) + ', open gallery',
         onclick: function () { openGallery(l, i, card); }
       }, [img, cue]);
       strip.appendChild(tile);
@@ -156,10 +156,10 @@
       el('div', { class: 'photos' }, [strip,
         el('div', { class: 'photo-count', text: l.category }),
         el('span', { class: 'room-tag', text: 'Living room' }),
-        el('span', { class: 'more-tag', text: '+' + (l.photos.length - 3) })]),
+        el('span', { class: 'more-tag', text: l.photos.length + ' photos' })]),
       el('div', { class: 'location' }, [el('span',{text:l.city}),el('span',{text:l.drive+' from USC'})]),
       el('h2', { class: 'label', text: l.label }),
-      el('div', { class: 'where', text: l.distance || l.category + ' retreat' }),
+      el('div', { class: 'where', text: l.distance || (l.category === 'Mountains' ? 'Mountain retreat' : 'Inland retreat') }),
       el('p', { class: 'description', text: l.description }),
       el('button', { type: 'button', class: 'btn btn-pick', text: 'Stay here →',
         'aria-label': 'Stay here: ' + l.label, onclick: function () { pick(id, card); } })

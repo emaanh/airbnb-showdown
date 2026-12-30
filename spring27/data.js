@@ -58,25 +58,6 @@ window.LISTINGS = [
     ]
   },
   {
-    "id": "s27-5",
-    "label": "San Clemente Hideaway",
-    "city": "San Clemente",
-    "drive": "1h 05m",
-    "category": "Beach",
-    "distance": "~0.5 mi to beach",
-    "description": "Start with coffee on the balcony and come home from the beach to a private sauna.",
-    "url": "https://www.airbnb.com/rooms/1601586312611802139",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/e1779314-6a02-4638-8e46-42639e11fb22.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/f2fd12b4-98a1-43a7-be15-89d6de250b4f.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/40ebb08f-5281-4770-a154-7b2c59659a6c.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/342a4242-e000-4a32-bacf-ce6e4b7841b3.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/cad812bc-426b-4bed-bea7-07de08be578c.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/2ddc90cb-fee0-4b59-b582-02a8fb95844b.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1601586312611802139/original/39b558bd-f084-4628-a4c6-2a11065d2d07.jpeg"
-    ]
-  },
-  {
     "id": "s27-6",
     "label": "Pacific Beach Oasis",
     "city": "San Diego",
@@ -117,26 +98,6 @@ window.LISTINGS = [
     ]
   },
   {
-    "id": "s27-10",
-    "label": "The Courtyard",
-    "city": "San Diego",
-    "drive": "2h 05m",
-    "category": "Near beach",
-    "distance": "~3.9 mi to beach",
-    "description": "Challenge a friend to an arcade game before dinner by the fire pit.",
-    "url": "https://www.airbnb.com/rooms/30571648",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-30571648/original/f6ccae1f-b3f9-42fc-89dd-cb2f7fe4d16f.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MzA1NzE2NDg=/original/20ed648a-7cbd-4b67-9945-3210534300b1.jpeg",
-      "https://a0.muscache.com/im/pictures/387eee4f-0bb9-415a-a806-4a5d725b6a7b.jpg",
-      "https://a0.muscache.com/im/pictures/4be8ba27-ee40-4082-a845-6b6defd23079.jpg",
-      "https://a0.muscache.com/im/pictures/7d078ffd-84cf-4888-95e3-cccc5ecb23a6.jpg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-30571648/original/98115724-0688-4307-8d0e-d0d3ba6c7bda.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MzA1NzE2NDg=/original/5bc41527-d4ab-4d91-bfe3-d299da973a4e.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MzA1NzE2NDg%3D/original/b06a4e48-6e39-429f-90cc-d83c111c7d72.jpeg"
-    ]
-  },
-  {
     "id": "s27-11",
     "label": "Twin Hillside Homes",
     "city": "Arroyo Grande",
@@ -154,64 +115,6 @@ window.LISTINGS = [
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-843603392125667424/original/c1ff6b9f-e19e-4a55-9c65-ddd3b015dd04.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-843603392125667424/original/3e78d36f-93cc-4218-aca6-d80489369788.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-843603392125667424/original/f9737c92-4cd6-4d6e-a853-61d714add301.jpeg"
-    ]
-  },
-  {
-    "id": "s27-12",
-    "label": "Westside Villa",
-    "city": "Los Angeles",
-    "drive": "25m",
-    "category": "Near beach",
-    "distance": "~2 mi to beach",
-    "description": "A palm-lined lawn for afternoon games, then a soak in the hot tub.",
-    "url": "https://www.airbnb.com/rooms/613053914746538587",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/28f85e1c-9348-41c0-b9cf-5357be7e7d1a.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/3b55f3ce-ee6b-4288-8300-7cc70c444d7f.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/d54f26cc-a191-403d-ba6b-2a08a07a00fb.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/a8d14f52-9b8c-48af-86d5-312a68f8eba0.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/7ec47a3f-fe48-41f3-9177-3bd28d5b84d1.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/6f6831f2-2878-4c16-973d-5cbcf5c01761.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-613053914746538587/original/7e7b6074-8e8b-4958-9cca-9f66f7581cfd.jpeg"
-    ]
-  },
-  {
-    "id": "s27-13",
-    "label": "Hillside Lodge",
-    "city": "Arroyo Grande",
-    "drive": "2h 55m",
-    "category": "Near beach",
-    "distance": "~3.1 mi to beach",
-    "description": "Spread out across two lounges or head outside for ping pong and a soak.",
-    "url": "https://www.airbnb.com/rooms/1328606625190874122",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/4f752629-ebd4-4944-8223-8651e1a4dc3a.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/a0815442-b9ef-4ff7-9b9c-44c9b9008a69.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/9862dfef-2bef-4ff8-9c3f-d1f8c0858703.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/de53c4f0-e715-4cdd-a284-442d4adf12b6.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/b7de8ca2-2bcf-4cb2-be40-1b5de7f43910.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/27797a53-fd6d-4d9e-a91b-2d19debf10c5.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-1328606625190874122/original/28d6f4e0-6cdb-41e3-ad35-a43dac2a217a.jpeg"
-    ]
-  },
-  {
-    "id": "s27-14",
-    "label": "Palm House",
-    "city": "San Diego",
-    "drive": "2h",
-    "category": "Near beach",
-    "distance": "~2.7 mi to beach",
-    "description": "Gather under the covered patio, then unwind in the backyard hot tub.",
-    "url": "https://www.airbnb.com/rooms/53042760",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/miso/Hosting-53042760/original/8b6e9659-8b11-46bd-81da-bddf6dfd64fc.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-53042760/original/1b6b5e00-7418-422f-b2e7-5e793e0a91d0.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-53042760/original/1d4eca21-d815-481a-a67a-01a3031cc784.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-53042760/original/8524a29e-ff47-497e-942a-aa30213dd236.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-53042760/original/2c6b6dae-678c-4110-8a2b-165e508c8221.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-53042760/original/1b732ca8-51c0-4041-8fb2-a8b4debb3a7c.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-53042760/original/36a39d8b-720e-4419-8a12-9baa6a9a7642.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-53042760/original/ddc062b0-a764-4bb8-b766-c3c8522666dd.jpeg"
     ]
   },
   {

@@ -18,7 +18,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var d = JSON.parse(e.postData.contents);
-    var valid = function(id){return /^s27-(1|[3-6]|9|1[0-46-79]|2[0-2])$/.test(id);};
+    var valid = function(id){return /^s27-(1|3|4|6|9|11|16|17|19|2[0-2])$/.test(id);};
     var token = /^[a-z0-9-]{12,64}$/i;
     if (!token.test(d.session) || !token.test(d.vote_id)) return reply({ok:false});
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Votes');
