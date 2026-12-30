@@ -1,8 +1,8 @@
 /* Spring 2027 */
 :root {
-  --bg:#f8f6ed; --ink:#153c37; --muted:#49645e; --line:#dfdfcf;
-  --soft:#eeede2; --accent:#13584e; --accent-ink:#fff; --accent-soft:#f7e8ab;
-  --viewer-bg:#0a1816; --font-display:Georgia,serif; --font-body:Figtree,Arial,sans-serif;
+  --bg:#fff; --ink:#222; --muted:#656565; --line:#e8e8e8;
+  --soft:#f4f4f4; --accent:#dc164e; --accent-ink:#fff; --coral:#ff385c; --accent-soft:#ffe8ed;
+  --viewer-bg:#141414; --font-display:Georgia,serif; --font-body:Figtree,Arial,sans-serif;
   --radius:12px; color-scheme:light;
 }
 * { box-sizing: border-box; }
@@ -49,12 +49,11 @@ a { color: var(--ink); }
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); margin: -20px -16px 0; padding: 12px 16px 12px; display: flex; flex-direction: column; gap: 6px; }
 .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.bar-fill { height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+.bar-fill { height: 100%; width: 0; border-radius: 999px; background: var(--coral); transition: width .3s ease; }
 .question { font-size: 30px; }
 
 .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,3vw,28px); }
 .card { display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: opacity .2s ease; }
-.card.is-picked .btn-pick { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .cards.is-busy .card:not(.is-picked) { opacity: .45; }
 
 /* Photos: one hero and two detail views */
@@ -72,7 +71,7 @@ a { color: var(--ink); }
 .label { font:400 clamp(22px,4vw,38px)/1 var(--font-display); letter-spacing:-.045em; margin:0; }
 .where { font-size:13px; color:var(--muted); }
 .btn-pick { background:var(--accent); color:white; margin-top:auto; border-radius:40px; }
-.btn-pick:hover,.btn-primary:hover { background:#0c4139; }
+.btn-pick:hover,.btn-primary:hover { background:#bd1042; }
 .bar {height:4px}
 #screen-match { gap:14px; }
 #screen-done h2 { margin:10px 0 0; font-size:18px; }
@@ -122,7 +121,7 @@ a { color: var(--ink); }
 }
 .location {font-size:clamp(11px,2.9vw,14px);font-weight:600;letter-spacing:.015em;color:var(--muted);margin-top:4px}
 .highlights {display:flex;gap:5px;flex-wrap:wrap;list-style:none;padding:0;margin:3px 0 8px}
-.highlights li {font-size:13px;font-weight:550;background:#e6ebdf;padding:5px 10px;border-radius:7px}
+.highlights li {font-size:13px;font-weight:550;background:var(--soft);padding:5px 10px;border-radius:7px}
 .card .where {font-size:14px;font-weight:500}
 .label {text-wrap:balance}
 
@@ -170,9 +169,7 @@ a { color: var(--ink); }
 #progress-label {color:var(--ink);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
 .bar {flex:1}
 .bar-fill {border-radius:inherit}
-.btn-pick::after {content:' →'}
-.card.is-picked .btn-pick::after {content:none}
-.card.is-picked .btn-pick {background:#f6dd94;color:var(--ink);border-color:transparent}
+.card.is-picked .btn-pick {background:var(--accent-soft);color:#ad103d;border-color:transparent}
 .cards.is-busy .card:not(.is-picked) {opacity:.55}
 .undo-last {justify-content:center;color:var(--muted)}
 .btn-text {min-width:44px}
