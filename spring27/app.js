@@ -155,7 +155,7 @@
     var card = el('article', { class: 'card', 'data-side': side }, [
       el('div', { class: 'photos' }, [strip,
         el('span', { class: 'more-tag', text: l.photos.length + ' photos' })]),
-      el('div', { class: 'location', text: l.city + ' · ' + l.drive.replace(' 00m','') }),
+      el('div', { class: 'location', 'data-setting': l.distance.split(' · ')[0] || l.category, text: l.city + ' · ' + l.drive.replace(' 00m','') }),
       el('h2', { class: 'label', text: l.label }),
       el('div', { class: 'where', text: l.distance || l.category }),
       el('ul', { class: 'highlights' }, l.highlights.map(text => el('li', { text }))),

@@ -85,31 +85,6 @@ a { color: var(--ink); }
 .result { display:flex; width:100%; border:0; background:transparent; align-items:center; gap:14px; padding:8px 0; text-align:left; cursor:pointer; font-size:18px; font-weight:600; }
 .result img { width:32%; aspect-ratio:1.6; object-fit:cover; border-radius:10px; }
 #sync:not(:empty) { position:fixed; bottom:4px; right:8px; font-size:12px; padding:3px 8px; background:var(--bg); color:var(--muted); z-index:15; }
-@media(max-width:600px) {
-  .strip button:first-child {aspect-ratio:1.16}
-  .strip button:nth-child(2) {grid-column:span 2;aspect-ratio:1.58}
-  .strip button:nth-child(3) {display:none}
-  .strip {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .more-tag {right:4px}
-  .screen {padding-inline:12px}
-  .topbar {margin-inline:-12px;padding-inline:12px}
-  #screen-match {gap:11px;padding-bottom:36px}
-  .question {font-size:clamp(21px,6.45vw,32px)}
-  .btn-pick {touch-action:manipulation}
-  .hover-cue {display:none}
-  .strip {gap:2px}
-  .card {gap:7px}
-  .where {font-size:12px}
-  .more-tag {font-size:10px;bottom:3px;padding:2px 4px}
-  .btn-pick {height:46px;font-size:14px}
-}
-@media(max-width:600px) and (max-height:720px) {
-  .strip button:first-child {aspect-ratio:1.45}
-  .strip button:nth-child(2) {aspect-ratio:1.85}
-  .topbar {padding-block:2px 6px}
-  .label {font-size:20px}
-  .card {gap:5px}
-}
 /* Milestone */
 .milestone { display: flex; flex-direction: column; gap: 14px; }
 .check { width: 56px; height: 56px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
@@ -156,9 +131,38 @@ a { color: var(--ink); }
 .highlights li {font-size:13px;font-weight:550;background:#e6ebdf;padding:5px 10px;border-radius:7px}
 .card .where {font-size:14px;font-weight:500}
 .label {text-wrap:balance}
-@media(max-width:600px){
-  .highlights li {font-size:12px;padding:4px 7px}
-  .card .where {font-size:12px}
-  .label {font-size:clamp(21px,5.9vw,30px)}
-  .more-tag {bottom:6px;right:6px;padding:3px 6px}
+
+@media (max-width:600px) {
+  #screen-match {padding:0 14px 30px;gap:14px}
+  .topbar {margin:0;padding:3px 0 0;gap:1px}
+  .eyebrow {font-size:11px}
+  .question {font-size:clamp(22px,6.7vw,32px)}
+  .cards {grid-template-columns:1fr;gap:20px}
+  .card {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"photos photos" "name vote" "meta vote" "tags tags";
+    gap:5px 6px;
+  }
+  .photos {grid-area:photos;margin-bottom:5px}
+  .strip {gap:3px;grid-template-columns:1.08fr 1fr}
+  .strip button,.strip button:first-child {
+    grid-column:auto;aspect-ratio:auto;min-width:0;height:clamp(104px,min(42vw,21svh),224px);
+  }
+  .strip button:nth-child(3),.hover-cue,.card .where {display:none}
+  .more-tag {bottom:6px;right:6px;font-size:10px;padding:3px 6px}
+  .label {grid-area:name;font-size:clamp(21px,6.55vw,30px);align-self:end}
+  .location {grid-area:meta;margin:0;font-size:12px;font-weight:500;letter-spacing:0}
+  .location::after {content:" · " attr(data-setting)}
+  .highlights {grid-area:tags;margin:2px 0 0;gap:5px}
+  .highlights li {font-size:12px;padding:4px 8px}
+  .btn-pick {grid-area:vote;align-self:center;height:44px;margin:0;padding:0 15px;font-size:14px;touch-action:manipulation}
+}
+@media (max-width:600px) and (max-height:730px) {
+  #screen-match {gap:10px}
+  .cards {gap:14px}
+  .card {row-gap:3px}
+  .strip button,.strip button:first-child {height:20svh}
+  .highlights li {font-size:11px;padding:3px 6px}
+  .location {font-size:11px}
+  .btn-pick {padding:0 10px;font-size:13px}
 }
