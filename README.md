@@ -5,7 +5,7 @@ GitHub Pages serves the closed Fall ballot at the root and the new ballot at
 An empty collector URL keeps regular voting closed.
 
 The 11 entries in spring27/data.js use permanent IDs matching the Spring
-Rankings tab. Each gallery starts with the lead view, living room and a detail.
+Rankings tab. Each gallery leads with the strongest of three views covering exterior, gathering space and outdoor features.
 Distances are approximate. Don't renumber IDs when rearranging properties.
 
 The Spring spreadsheet has its own bound Apps Script (apps-script.gs).

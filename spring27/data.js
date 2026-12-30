@@ -20,6 +20,11 @@ window.LISTINGS = [
     "highlights": [
       "Wraparound deck",
       "Fire pit"
+    ],
+    "previewAlt": [
+      "Beachfront façade",
+      "Penthouse lounge",
+      "Deck and fire pit on the sand"
     ]
   },
   {
@@ -33,8 +38,8 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/feff5ba2-9105-4a07-a0ab-61208ca9aa51.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/5f600d9b-3ba9-47ee-bdbc-777619729405.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-777637748922093638/original/dd531d52-e511-4d83-9ab7-21759a02d8cf.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/9b5e6efc-8344-4cdb-94c3-efff21436fe6.jpeg",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-777637748922093638/original/dd531d52-e511-4d83-9ab7-21759a02d8cf.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/f5ac04d7-09b5-45fb-a504-24e3ad986f93.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/a5726e68-8de5-441c-bc5e-825982e2049b.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/2f7403a5-3e71-4a4d-94ac-a15bb61621e7.jpeg",
@@ -43,6 +48,11 @@ window.LISTINGS = [
     "highlights": [
       "Sand volleyball",
       "Rooftop fire pit"
+    ],
+    "previewAlt": [
+      "Rooftop fire pit at sunset",
+      "Living room with facing sofas",
+      "House and roof deck at dusk"
     ]
   },
   {
@@ -66,6 +76,11 @@ window.LISTINGS = [
     "highlights": [
       "Oceanfront spa",
       "Roof deck"
+    ],
+    "previewAlt": [
+      "Ocean-facing terrace",
+      "Living room overlooking the water",
+      "Rooftop spa"
     ]
   },
   {
@@ -79,17 +94,22 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-592338722062419323/original/d71550e2-96ab-41b9-8b64-dfac6e1116b9.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-592338722062419323/original/d9abf246-3805-46df-a384-5be79e708a6f.jpeg",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-592338722062419323/original/a1fde3b7-1eac-47e2-bbae-e753763cfa4a.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-592338722062419323/original/6b24e3b9-730c-435a-9925-4554ddfcaa37.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-592338722062419323/original/567b5e79-515d-4d73-a128-76512060a57c.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-592338722062419323/original/95b078c8-bf50-4b89-b196-2f240adf5bcd.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-592338722062419323/original/856ac36a-45bd-4546-8d44-829827cf735d.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-592338722062419323/original/0da7610b-8b71-4fbf-9acf-85906d68d6f4.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-592338722062419323/original/765a2f18-49de-4b9c-b077-2220aaca2964.jpeg"
+      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-592338722062419323/original/0da7610b-8b71-4fbf-9acf-85906d68d6f4.jpeg"
     ],
     "highlights": [
       "Heated pool",
       "Hot tub",
       "Theater"
+    ],
+    "previewAlt": [
+      "Pool and covered lounge at dusk",
+      "Main lounge",
+      "Patio side of the house"
     ]
   },
   {
@@ -103,8 +123,8 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/09b740fe-5239-4ce7-89bb-f7b1c8a7be5b.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/6637b322-f7f4-4e3a-84bf-db8cb3506f47.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/02372ca8-8057-455b-ab35-47043c365da2.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/30f8a5a9-bc4b-406f-8919-0d844963615c.jpeg",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/02372ca8-8057-455b-ab35-47043c365da2.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/5aef2522-7a8d-48e1-9584-2556d2477dac.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/8d3881c5-4b8b-4595-a787-4927a2cd078a.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-40569585/original/33d02919-8ceb-4962-8188-587019c86a7c.jpeg",
@@ -113,6 +133,11 @@ window.LISTINGS = [
     "highlights": [
       "Two townhomes",
       "Rooftop BBQ"
+    ],
+    "previewAlt": [
+      "Patio and fire pit",
+      "Living and dining space",
+      "Townhomes from above"
     ]
   },
   {
@@ -126,10 +151,10 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-813098763908156207/original/ab79eeae-1d48-4829-be95-b0ea4ead4f0a.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6ODEzMDk4NzYzOTA4MTU2MjA3/original/aad15adf-2ba8-4644-8952-57c5ec3a5020.jpeg",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-813098763908156207/original/e21c8276-6f45-4b15-a1c2-e5952979d5c1.png",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6ODEzMDk4NzYzOTA4MTU2MjA3/original/cee93c78-7faf-406c-bdea-f5fabcadb3d2.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-813098763908156207/original/66ea8882-b82e-481d-803d-dc86c9ab5aab.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6ODEzMDk4NzYzOTA4MTU2MjA3/original/ba1c2ca3-ed13-4fdb-aef5-4965ee0703df.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-813098763908156207/original/e21c8276-6f45-4b15-a1c2-e5952979d5c1.png",
       "https://a0.muscache.com/im/pictures/miso/Hosting-813098763908156207/original/611caad5-c65d-4c14-afc9-ae1d71af6ec8.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-813098763908156207/original/2436c900-d887-43a7-88f2-eb27b87d6927.jpeg"
     ],
@@ -137,6 +162,11 @@ window.LISTINGS = [
       "Heated pool",
       "Arcade",
       "Pool table"
+    ],
+    "previewAlt": [
+      "Pool and waterfall",
+      "Fireplace lounge",
+      "Front lawn and entrance"
     ]
   },
   {
@@ -150,17 +180,22 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/e7a17c59-fff7-4142-8a22-e4fdb75165ae.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/5805ea81-b4f0-4bf9-a84f-217f5b76569d.jpeg",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/1c48f29d-61f4-4a3e-8973-be6b12c91ab1.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/7b867772-fe2a-4f7c-97bc-49ed5220c265.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/e3f09d4b-b647-4a5a-b99c-c353c8b264f5.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/4dcf7fdb-1ca6-49f5-b7a7-8786aa82fc95.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/41d5c392-dee7-4d4a-b4a5-e7e063815689.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/ffb99b0e-912b-4bde-919f-ca1b0c4da7d7.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/2cfeb015-6fef-45ee-8d39-d4cf123442cf.jpeg"
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-1637472155559311380/original/ffb99b0e-912b-4bde-919f-ca1b0c4da7d7.jpeg"
     ],
     "highlights": [
       "Pool",
       "Mini golf",
       "Hot tub"
+    ],
+    "previewAlt": [
+      "Pool at night",
+      "Living room",
+      "House and driveway"
     ]
   },
   {
@@ -174,8 +209,8 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/6b2663e4-1797-4955-8c62-daae38c7fd05.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/25ae50a6-52f3-4093-854d-1692e2588e5e.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/64facd06-09b7-49f7-9e5f-e140f1548bd7.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/1f2ad4ac-8f25-4a29-8557-6fa4331530a4.jpeg",
+      "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/64facd06-09b7-49f7-9e5f-e140f1548bd7.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/f64ef8e2-a58f-4824-b4fb-1a1da375777d.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/47103c45-d6d5-4909-9e91-c4adbf55a2fb.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-1333565997925985132/original/0c00bd13-49da-421c-a14c-0c31575fae70.jpeg",
@@ -185,6 +220,11 @@ window.LISTINGS = [
       "Climbing wall",
       "Pool table",
       "Fire pit"
+    ],
+    "previewAlt": [
+      "Farmhouse among trees",
+      "Living room and kitchen",
+      "Outdoor table and deck"
     ]
   },
   {
@@ -209,6 +249,11 @@ window.LISTINGS = [
       "Hot tub",
       "Batting cage",
       "Fire pit"
+    ],
+    "previewAlt": [
+      "Hot tub among the pines",
+      "Lodge living room",
+      "Lodge entrance at dusk"
     ]
   },
   {
@@ -220,18 +265,23 @@ window.LISTINGS = [
     "distance": "",
     "url": "https://www.airbnb.com/rooms/747868727664014348",
     "photos": [
-      "https://a0.muscache.com/im/pictures/miso/Hosting-747868727664014348/original/1e072d63-67d3-4d62-9652-1503a8604517.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-747868727664014348/original/42f12e54-068b-46a4-97bf-fa3bb0937bbf.jpeg",
+      "https://a0.muscache.com/im/pictures/miso/Hosting-747868727664014348/original/1e072d63-67d3-4d62-9652-1503a8604517.jpeg",
+      "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NzQ3ODY4NzI3NjY0MDE0MzQ4/original/f1f5cbb4-51b3-4ebe-801d-132a54f53f3c.jpeg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NzQ3ODY4NzI3NjY0MDE0MzQ4/original/a5f088e5-661c-46f3-b75c-6f8c4e83d9fc.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-747868727664014348/original/82ff9e69-cb43-40dc-91e3-bd62631137d7.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-747868727664014348/original/6ae76e25-f1c6-481c-8abc-42751945c1c5.jpeg",
       "https://a0.muscache.com/im/pictures/prohost-api/Hosting-747868727664014348/original/18ca343d-05bf-4c00-844c-93b8ba97da87.jpeg",
-      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-747868727664014348/original/cb375e1e-0d58-4bc2-b16a-de6c9d79a788.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-747868727664014348/original/60cfb22d-df5b-4634-90ae-e3a14c87c567.jpeg"
+      "https://a0.muscache.com/im/pictures/prohost-api/Hosting-747868727664014348/original/cb375e1e-0d58-4bc2-b16a-de6c9d79a788.jpeg"
     ],
     "highlights": [
       "Shared hot tub",
       "Ping pong"
+    ],
+    "previewAlt": [
+      "Timber lounge",
+      "Lodge exterior at dusk",
+      "Shared pool and fire pit"
     ]
   },
   {
@@ -245,17 +295,22 @@ window.LISTINGS = [
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/d4645b3b-794b-4b02-a152-15c01e31a6e1.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/ded16eb8-95ca-4690-a71a-8d9a110994c1.jpeg",
+      "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/9552e6de-7ca0-46fb-94b3-349f727e0733.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/008d3add-e1d7-4e2e-adef-8c20a1b255eb.jpeg",
       "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/192c3f27-4380-44a0-b799-025c1cf21a9f.jpeg",
       "https://a0.muscache.com/im/pictures/c3ec9504-dd76-4d0e-983e-97b1da4f9cab.jpg",
       "https://a0.muscache.com/im/pictures/hosting/Hosting-15137884/original/5d9141ee-8957-48af-9567-859a4e36a01a.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/9368dbe6-c45f-4e43-b6cb-68ebb6211140.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/47f2e8d0-2576-43b8-bc55-844617ebb9a6.png"
+      "https://a0.muscache.com/im/pictures/miso/Hosting-15137884/original/9368dbe6-c45f-4e43-b6cb-68ebb6211140.jpeg"
     ],
     "highlights": [
       "Vaulted hall",
       "Foosball",
       "Pool table"
+    ],
+    "previewAlt": [
+      "Castle entrance",
+      "Vaulted great room",
+      "Terrace and valley view"
     ]
   }
 ];

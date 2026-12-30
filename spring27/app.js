@@ -148,18 +148,16 @@
     var strip = el('div', { class: 'strip' });
     var SHOWN = 3;
     l.photos.slice(0, SHOWN).forEach(function (p, i) {
-      var img = el('img', { src: photoUrl(p, i ? 480 : 960), alt: l.label + ', photo ' + (i + 1) + ' of ' + l.photos.length, decoding: 'async' });
-      var cue = el('span', { class: 'hover-cue', 'aria-hidden': 'true', text: 'View all ' + l.photos.length + ' photos' });
+      var description = l.label + ', ' + l.previewAlt[i];
       var tile = el('button', {
         type: 'button',
-        'aria-label': l.label + (i === 1 ? ' living room' : ' photo ' + (i + 1)) + ', open gallery',
+        'aria-label': description + ', open gallery of ' + l.photos.length + ' photos',
         onclick: function () { openGallery(l, i, card); }
-      }, [img, cue]);
+      }, [el('img', { src: photoUrl(p, i ? 480 : 960), alt: description, decoding: 'async' })]);
       strip.appendChild(tile);
     });
     var card = el('article', { class: 'card', 'data-side': side }, [
-      el('div', { class: 'photos' }, [strip,
-        el('span', { class: 'more-tag', text: l.photos.length + ' photos' })]),
+      el('div', { class: 'photos' }, [strip]),
       el('div', { class: 'location', 'data-setting': l.distance.split(' · ')[0] || l.category, text: l.city + ' · ' + l.drive.replace(' 00m','') }),
       el('h2', { class: 'label', text: l.label }),
       el('div', { class: 'where', text: l.distance || l.category }),

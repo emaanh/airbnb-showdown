@@ -63,17 +63,11 @@ a { color: var(--ink); }
 .strip button { position: relative; padding: 0; border: none; background: var(--soft); cursor: zoom-in; aspect-ratio: 1.85; }
 .strip img { width: 100%; height: 100%; object-fit: cover; }
 .strip button img { transition: filter .18s ease; }
-.hover-cue { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.95); color: #222222; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
 @media (hover: hover) {
   .strip button:hover img { filter: brightness(.82); }
-  .strip button:hover .hover-cue { opacity: 1; }
 }
-.strip button:focus-visible .hover-cue { opacity: 1; }
 
 .strip button:first-child { grid-column:span 2; }
-.more-tag { position:absolute; pointer-events:none; font-weight:650; font-size:12px; padding:4px 8px; border-radius:5px; }
-.more-tag { bottom:6px; color:white; background:#102a28c9; }
-.more-tag { right:6px; }
 .question { font:750 clamp(24px,5vw,44px)/1.05 var(--font-body); letter-spacing:-.05em; }
 .label { font:400 clamp(22px,4vw,38px)/1 var(--font-display); letter-spacing:-.045em; margin:0; }
 .where { font-size:13px; color:var(--muted); }
@@ -144,12 +138,17 @@ a { color: var(--ink); }
     gap:5px 6px;
   }
   .photos {grid-area:photos;margin-bottom:5px}
-  .strip {gap:3px;grid-template-columns:1.08fr 1fr}
-  .strip button,.strip button:first-child {
-    grid-column:auto;aspect-ratio:auto;min-width:0;height:clamp(104px,min(42vw,21svh),224px);
+  .strip {
+    gap:3px;
+    grid-template-columns: 59fr 41fr;
+    grid-template-rows: repeat(2,minmax(0,1fr));
+    height:clamp(130px,min(49vw,23svh),245px);
   }
-  .strip button:nth-child(3),.hover-cue,.card .where {display:none}
-  .more-tag {bottom:6px;right:6px;font-size:10px;padding:3px 6px}
+  .card .where {display:none}
+  .strip button,.strip button:first-child {
+    grid-column:auto;aspect-ratio:auto;min-width:0;min-height:0;height:100%;
+  }
+  .strip button:first-child {grid-row:span 2}
   .label {grid-area:name;font-size:clamp(21px,6.55vw,30px);align-self:end}
   .location {grid-area:meta;margin:0;font-size:12px;font-weight:500;letter-spacing:0}
   .location::after {content:" · " attr(data-setting)}
@@ -161,7 +160,7 @@ a { color: var(--ink); }
   #screen-match {gap:10px}
   .cards {gap:14px}
   .card {row-gap:3px}
-  .strip button,.strip button:first-child {height:20svh}
+  .strip {height:22svh}
   .highlights li {font-size:11px;padding:3px 6px}
   .location {font-size:11px}
   .btn-pick {padding:0 10px;font-size:13px}
