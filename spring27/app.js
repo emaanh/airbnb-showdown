@@ -1,11 +1,11 @@
 (function () {
   'use strict';
 
-  var MIN = (window.CONFIG && window.CONFIG.MIN_MATCHUPS) || 24;
-  var BONUS = (window.CONFIG && window.CONFIG.BONUS_MATCHUPS) || 12;
+  var MIN = (window.CONFIG && window.CONFIG.MIN_MATCHUPS) || 25;
+  var BONUS = (window.CONFIG && window.CONFIG.BONUS_MATCHUPS) || 10;
   var MAX = MIN + BONUS;
-  var API = (window.CONFIG && window.CONFIG.APPS_SCRIPT_URL) || '';
-  var IMG = 'https://a0.muscache.com/im/pictures/';
+  var PREVIEW = new URLSearchParams(location.search).has('preview');
+  var API = PREVIEW ? '' : (window.CONFIG && window.CONFIG.APPS_SCRIPT_URL) || '';
   var LISTINGS = window.LISTINGS || [];
   var BY_ID = {};
   LISTINGS.forEach(function (l) { BY_ID[l.id] = l; });
@@ -15,40 +15,43 @@
 
   // ---- storage (per device convenience; the sheet is the source of truth) ----
   function load(key, fallback) {
+    if (PREVIEW) return fallback;
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
   }
   function save(key, value) {
+    if (PREVIEW) return;
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
   var state = {
-    voter: load('rs.voter', ''),
+    voter: load('spring27.voter', ''),
     history: [],          // [{vote_id, left, right, winner}]
     current: null,        // {left, right}
-    group: null,          // everyone's votes [{w, l}] from the sheet, null until loaded
-    groupLocal: [],       // this device's votes since the last group refresh
-    groupLoading: false,
+    session: '',
     milestoneShown: false,
     busy: false
   };
 
-  function histKey() { return 'rs.history.' + state.voter.toLowerCase(); }
-  function pendingQueue() { return load('rs.pending', []); }
+  function histKey() { return 'spring27.history.' + state.voter.toLowerCase(); }
+  function pendingQueue() { return load('spring27.pending', []); }
 
   // ---- networking ----
   function post(payload) {
-    if (!API) return Promise.resolve();
+    if (!API) return Promise.reject(new Error('No collector'));
     return fetch(API, {
       method: 'POST',
-      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
+    }).then(function (response) { return response.json(); }).then(function (result) {
+      if (!result.ok) throw new Error('Save failed');
     });
   }
   function send(payload) {
+    if (PREVIEW) return;
     var q = pendingQueue();
+    payload.session = state.session;
     q.push(payload);
-    save('rs.pending', q);
+    save('spring27.pending', q);
     return flush();
   }
   var flushing = false;
@@ -56,23 +59,26 @@
     if (flushing) return Promise.resolve();
     var q = pendingQueue();
     if (!q.length) return Promise.resolve();
+    $('sync').textContent = 'Saving ' + q.length + '…';
     flushing = true;
     var item = q[0];
     return post(item).then(function () {
       var rest = pendingQueue().slice(1);
-      save('rs.pending', rest);
+      save('spring27.pending', rest);
       flushing = false;
       if (rest.length) return flush();
+      $('sync').textContent = '';
     }).catch(function () {
       flushing = false;
-      toast('Offline. Your picks will send when you reconnect.');
+      $('sync').textContent = 'Waiting to sync. Keep this page open.';
+      setTimeout(flush, 8000);
     });
   }
   window.addEventListener('online', flush);
 
   function fetchHistory(voter) {
     if (!API) return Promise.reject(new Error('no api'));
-    var url = API + (API.indexOf('?') > -1 ? '&' : '?') + 'voter=' + encodeURIComponent(voter);
+    var url = API + (API.indexOf('?') > -1 ? '&' : '?') + 'session=' + encodeURIComponent(state.session);
     return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.ok) throw new Error('bad response');
       return d.votes || [];
@@ -85,34 +91,7 @@
     for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
     return arr;
   }
-  // ---- group votes (winner/loser ids only), used to focus matchups on the top-5 cut ----
-  var WARMUP = 8, TOP_K = 5;
-  function refreshGroup() {
-    if (!API || state.groupLoading) return;
-    state.groupLoading = true;
-    var url = API + (API.indexOf('?') > -1 ? '&' : '?') + 'all=1';
-    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.ok && d.all) { state.group = d.votes || []; state.groupLocal = []; }
-    }).catch(function () { /* keep what we have; balanced mode still works */ })
-      .then(function () { state.groupLoading = false; });
-  }
-  function groupVotes() { return (state.group || []).concat(state.groupLocal); }
-
-  function nextPair() {
-    if (state.history.length >= WARMUP && state.group && window.Ranker) {
-      try {
-        var ids = LISTINGS.map(function (l) { return l.id; });
-        var model = Ranker.fit(ids, groupVotes());
-        var P = Ranker.topKProb(model, TOP_K, 300);
-        var seenByMe = {};
-        state.history.forEach(function (h) { seenByMe[pairKey(h.left, h.right)] = 1; });
-        var prev = state.history[state.history.length - 1];
-        var c = Ranker.choosePair(model, P, seenByMe, prev ? pairKey(prev.left, prev.right) : '');
-        if (c) return Math.random() < 0.5 ? { left: c.a, right: c.b } : { left: c.b, right: c.a };
-      } catch (e) { /* fall through to balanced */ }
-    }
-    return balancedPair();
-  }
+  function nextPair() { return balancedPair(); }
 
   function balancedPair() {
     var seen = {}, pairs = {};
@@ -123,12 +102,14 @@
       var k = pairKey(h.left, h.right);
       pairs[k] = (pairs[k] || 0) + 1;
     });
-    var last = state.history[state.history.length - 1];
-    var lastKey = last ? pairKey(last.left, last.right) : '';
     var ids = shuffle(LISTINGS.map(function (l) { return l.id; }));
     ids.sort(function (a, b) { return seen[a] - seen[b]; });
     var a = ids[0];
-    var partners = ids.slice(1).filter(function (b) { return pairKey(a, b) !== lastKey; });
+    var partners = [];
+    for (var i = 0; i < ids.length && !partners.length; i++) {
+      a = ids[i];
+      partners = ids.filter(function (b) { return a !== b && !pairs[pairKey(a, b)]; });
+    }
     partners.sort(function (x, y) {
       var px = pairs[pairKey(a, x)] || 0, py = pairs[pairKey(a, y)] || 0;
       return px - py || seen[x] - seen[y];
@@ -143,7 +124,7 @@
     window.scrollTo(0, 0);
   }
 
-  function photoUrl(path, w) { return IMG + path + '?im_w=' + w; }
+  function photoUrl(path, w) { return path + (path.includes('muscache.com') ? '?im_w=' + w : '?impolicy=resizecrop&ra=fit&rw=' + w); }
 
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
@@ -160,9 +141,9 @@
   function renderCard(id, side) {
     var l = BY_ID[id];
     var strip = el('div', { class: 'strip' });
-    var SHOWN = 6;
+    var SHOWN = 3;
     l.photos.slice(0, SHOWN).forEach(function (p, i) {
-      var img = el('img', { src: photoUrl(p, 480), alt: l.label + ', photo ' + (i + 1) + ' of ' + l.photos.length, decoding: 'async' });
+      var img = el('img', { src: photoUrl(p, i ? 480 : 960), alt: l.label + ', photo ' + (i + 1) + ' of ' + l.photos.length, decoding: 'async' });
       var cue = el('span', { class: 'hover-cue', 'aria-hidden': 'true', text: 'View all ' + l.photos.length + ' photos' });
       var tile = el('button', {
         type: 'button',
@@ -171,20 +152,17 @@
       }, [img, cue]);
       strip.appendChild(tile);
     });
-    var amen = el('ul', { class: 'amenities', 'aria-label': 'Highlights' });
-    l.amenities.forEach(function (a) { amen.appendChild(el('li', { text: a })); });
-
     var card = el('article', { class: 'card', 'data-side': side }, [
-      el('div', { class: 'photos' }, [strip, el('div', { class: 'photo-count', text: l.photos.length + ' photos' })]),
-      el('div', { class: 'info' }, [
-        el('div', { class: 'info-main' }, [
-          el('div', { class: 'label', text: l.label }),
-          el('div', { class: 'where', text: l.city + ' · ' + l.drive + ' from USC' }),
-          amen
-        ]),
-        el('a', { class: 'airbnb-link', href: l.url, target: '_blank', rel: 'noopener', text: 'Airbnb ↗' })
-      ]),
-      el('button', { type: 'button', class: 'btn btn-pick', text: 'Pick this one', onclick: function () { pick(id, card); } })
+      el('div', { class: 'photos' }, [strip,
+        el('div', { class: 'photo-count', text: l.category }),
+        el('span', { class: 'room-tag', text: 'Living room' }),
+        el('span', { class: 'more-tag', text: '+' + (l.photos.length - 3) })]),
+      el('div', { class: 'location' }, [el('span',{text:l.city}),el('span',{text:l.drive+' from USC'})]),
+      el('h2', { class: 'label', text: l.label }),
+      el('div', { class: 'where', text: l.distance || l.category + ' retreat' }),
+      el('p', { class: 'description', text: l.description }),
+      el('button', { type: 'button', class: 'btn btn-pick', text: 'Stay here →',
+        'aria-label': 'Stay here: ' + l.label, onclick: function () { pick(id, card); } })
     ]);
     return card;
   }
@@ -195,7 +173,7 @@
     $('progress-label').textContent = inBonus
       ? 'Bonus round · ' + (done - MIN + 1) + ' of ' + BONUS
       : 'Matchup ' + (done + 1) + ' of ' + MIN;
-    $('bar-fill').style.width = (inBonus ? Math.min(100, (done - MIN) / BONUS * 100) : Math.min(100, done / MIN * 100)) + '%';
+    $('bar-fill').style.width = (inBonus ? (done - MIN + 1) / BONUS : (done + 1) / MIN) * 100 + '%';
     $('undo-btn').disabled = done === 0;
     var cards = $('cards');
     cards.classList.remove('is-busy');
@@ -206,7 +184,7 @@
 
   function goToNext() {
     state.current = nextPair();
-    save('rs.current.' + state.voter.toLowerCase(), state.current);
+    save('spring27.current.' + state.voter.toLowerCase(), state.current);
     renderMatch();
     show('match');
   }
@@ -225,8 +203,6 @@
     var vote = { vote_id: uuid(), left: c.left, right: c.right, winner: winner };
     state.history.push(vote);
     save(histKey(), state.history);
-    state.groupLocal.push({ w: winner, l: loser });
-    if (state.history.length % 4 === 0) refreshGroup();
     send({
       action: 'vote', vote_id: vote.vote_id, voter: state.voter,
       left_id: c.left, left_label: BY_ID[c.left].label,
@@ -241,7 +217,7 @@
       state.busy = false;
       if (state.history.length === MIN && !state.milestoneShown) {
         state.milestoneShown = true;
-        save('rs.milestone.' + state.voter.toLowerCase(), true);
+        save('spring27.milestone.' + state.voter.toLowerCase(), true);
         show('milestone');
       } else if (state.history.length >= MAX) {
         finish();
@@ -255,14 +231,6 @@
     if (state.busy || !state.history.length) return;
     var last = state.history.pop();
     save(histKey(), state.history);
-    var lastLoser = last.winner === last.left ? last.right : last.left;
-    var drop = function (arr) {
-      for (var k = arr.length - 1; k >= 0; k--) {
-        if (arr[k].w === last.winner && arr[k].l === lastLoser) { arr.splice(k, 1); return true; }
-      }
-      return false;
-    };
-    if (!drop(state.groupLocal) && state.group) drop(state.group);
     send({ action: 'undo', vote_id: last.vote_id, voter: state.voter });
     state.current = { left: last.left, right: last.right };
     renderMatch();
@@ -272,26 +240,29 @@
 
   function start(name) {
     state.voter = name.trim().replace(/\s+/g, ' ');
-    save('rs.voter', state.voter);
+    save('spring27.voter', state.voter);
     var key = state.voter.toLowerCase();
-    state.milestoneShown = load('rs.milestone.' + key, false);
+    state.milestoneShown = load('spring27.milestone.' + key, false);
     state.history = load(histKey(), []);
     $('join-btn').disabled = true;
     $('join-btn').textContent = 'Loading…';
-    refreshGroup();
+    state.session = load('spring27.session.' + key, '') || uuid();
+    save('spring27.session.' + key, state.session);
     // Pending local votes not yet sent are kept; server history wins otherwise.
     fetchHistory(state.voter).then(function (votes) {
-      var pendingIds = {};
-      pendingQueue().forEach(function (p) { if (p.action === 'vote' && p.voter.toLowerCase() === key) pendingIds[p.vote_id] = true; });
-      var local = state.history.filter(function (h) { return pendingIds[h.vote_id]; });
-      state.history = votes.concat(local.filter(function (h) { return !votes.some(function (v) { return v.vote_id === h.vote_id; }); }));
+      var merged = new Map(votes.map(function (v) { return [v.vote_id,v]; }));
+      state.history.forEach(function (v) { merged.set(v.vote_id,v); });
+      pendingQueue().forEach(function (p) {
+        if (p.session === state.session && p.action === 'undo') merged.delete(p.vote_id);
+      });
+      state.history = Array.from(merged.values());
       save(histKey(), state.history);
     }).catch(function () { /* offline or not configured: keep local history */ }).then(function () {
       $('join-btn').disabled = false;
       $('join-btn').textContent = 'Start';
       if (state.history.length >= MIN) state.milestoneShown = true;
       if (state.history.length >= MAX) { finish(); return; }
-      var saved = load('rs.current.' + key, null);
+      var saved = load('spring27.current.' + key, null);
       if (saved && BY_ID[saved.left] && BY_ID[saved.right] && !state.history.some(function (h) { return pairKey(h.left, h.right) === pairKey(saved.left, saved.right); })) {
         state.current = saved;
         renderMatch();
@@ -308,9 +279,21 @@
     $('done-summary').textContent = left === 0
       ? 'You made all ' + n + ' picks, bonus round included. Thank you!'
       : 'You made ' + n + ' pick' + (n === 1 ? '' : 's') + '. Thanks for helping choose.';
-    $('done-note').textContent = left === 0 ? 'You can close this tab.' : 'You can close this tab, or come back to this link any time to do the bonus picks.';
+    $('done-note').textContent = PREVIEW ? 'Preview only. No votes were submitted.' :
+      left === 0 ? 'Once syncing finishes, you can close this tab.' : 'Once syncing finishes, come back on this device any time for bonus picks.';
     $('more-btn').hidden = left === 0;
     $('more-btn').textContent = 'Do the bonus picks (' + left + ' left)';
+    var model = Ranker.fit(LISTINGS.map(l => l.id), state.history.map(h => ({
+      w:h.winner, l:h.left === h.winner ? h.right : h.left
+    })));
+    var results = $('results');
+    results.replaceChildren();
+    LISTINGS.map((l,i) => ({l,score:model.mu[i]})).sort((a,b) => b.score-a.score)
+      .slice(0,3).forEach(({l},i) => {
+        results.appendChild(el('button',{class:'result',onclick:()=>openGallery(l,0,null)},[
+          el('img',{src:photoUrl(l.photos[0],480),alt:''}),el('span',{text:(i+1)+'. '+l.label})
+        ]));
+      });
     show('done');
   }
 
@@ -320,7 +303,7 @@
     gallery.listing = listing; gallery.card = cardEl; gallery.lastFocus = document.activeElement;
     $('gallery-title').textContent = listing.label;
     $('gallery-where').textContent = listing.city + ' · ' + listing.drive + ' from USC · ' + listing.photos.length + ' photos';
-    $('gallery-link').href = listing.url;
+    $('gallery-pick').hidden = !cardEl;
     var m = $('masonry');
     m.innerHTML = '';
     var tiles = listing.photos.map(function (p, i) {
@@ -411,7 +394,7 @@
   $('join-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('voter-name').value.trim();
-    if (name) start(name);
+    if (name && (API || PREVIEW)) start(name);
   });
   $('undo-btn').addEventListener('click', undo);
   function continueBonus() { if (state.history.length >= MAX) finish(); else goToNext(); }
@@ -430,14 +413,18 @@
   });
   if (state.voter) {
     $('voter-name').value = state.voter;
-    var prior = load('rs.history.' + state.voter.toLowerCase(), []);
+    var prior = load('spring27.history.' + state.voter.toLowerCase(), []);
     if (prior.length) {
       $('join-hint').hidden = false;
       $('join-hint').textContent = 'Welcome back. You\'ve made ' + prior.length + ' pick' + (prior.length === 1 ? '' : 's') + ' so far.';
       $('join-btn').textContent = 'Continue';
     }
   }
-  if (!API) toast('Test mode: votes are not being saved yet.');
+  if (PREVIEW) {
+    $('sync').textContent = 'Preview · votes won’t be saved';
+    $('join-btn').textContent = 'Preview matchups';
+    $('voter-name').value = 'Guest';
+  } else if (!API) { $('join-btn').disabled = true; $('join-btn').textContent = 'Voting opens soon'; }
   show('join');
   flush();
 })();

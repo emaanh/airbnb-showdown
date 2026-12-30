@@ -1,0 +1,5 @@
+window.CONFIG = {
+  APPS_SCRIPT_URL: '',
+  MIN_MATCHUPS: 25,
+  BONUS_MATCHUPS: 10
+};

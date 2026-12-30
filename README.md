@@ -1,22 +1,20 @@
-# Retreat Showdown
+# Spring 2027 Retreat Showdown
 
-Pairwise voting ("which would you rather stay at?") for the retreat shortlist. Static site for GitHub Pages; each vote is appended to the **Votes** tab of the `retreat f26` Google Sheet by a small Apps Script.
+GitHub Pages serves the closed Fall ballot at the root and the new ballot at
+`/airbnb-showdown/spring27/`. Add `?preview` to try it without storage or network votes.
+An empty collector URL keeps regular voting closed.
 
-## Files
+The 17 entries in spring27/data.js use permanent IDs matching the Spring
+Rankings tab. Each gallery starts with the lead view, living room and a detail.
+Distances are approximate. Don't renumber IDs when rearranging properties.
 
-- `index.html`, `styles.css`, `app.js`: the app
-- `data.js`: the 24 listings from the **Handpicked** tab (label, city, drive time, highlights, photo paths)
-- `config.js`: Apps Script URL and the minimum matchups (36)
-- `apps-script.gs`: paste into the sheet's Apps Script editor
+The Spring spreadsheet has its own bound Apps Script (apps-script.gs).
+Deploy it as a web app running as the owner, accessible to anyone. Run
+authorizeSpring once as owner to authorize the current spreadsheet, then
+put the deployed /exec URL in spring27/config.js. Never use Fall's endpoint.
+The Votes columns are Vote ID, Submitted, Voter, Left, Right, Winner, Loser,
+Session and Round. Rankings uses win rate. Keep both tabs private.
 
-## Setup
-
-1. Open the sheet → **Extensions → Apps Script**. Replace the editor contents with `apps-script.gs`, save.
-2. **Deploy → New deployment** → type **Web app** → Execute as **Me**, Who has access **Anyone** → Deploy → authorize. Copy the URL ending in `/exec` into `config.js`.
-3. Push this folder to a GitHub repo and turn on **Settings → Pages → Deploy from branch → main / root**.
-
-## Data
-
-Votes tab columns: `vote_id, timestamp, voter, left_id, left_label, right_id, right_label, winner_id, winner_label, loser_id, loser_label, matchup_number, device`. Undo deletes the row.
-
-Removing a listing: delete its entry from `data.js` (or ask Claude to regenerate it from the Handpicked tab).
+The browser balances appearances across 25 distinct pairs and 10 optional
+bonus pairs. A Bradley–Terry model estimates the voter's top three. Resume
+uses the same browser and name. Each vote has a unique ID for safe retries.
