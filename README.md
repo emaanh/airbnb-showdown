@@ -4,7 +4,7 @@ GitHub Pages serves the closed Fall ballot at the root and the new ballot at
 `/airbnb-showdown/spring27/`. Add `?preview` to try it without storage or network votes.
 An empty collector URL keeps regular voting closed.
 
-The 12 entries in spring27/data.js use permanent IDs matching the Spring
+The 11 entries in spring27/data.js use permanent IDs matching the Spring
 Rankings tab. Each gallery starts with the lead view, living room and a detail.
 Distances are approximate. Don't renumber IDs when rearranging properties.
 

@@ -154,13 +154,11 @@
     });
     var card = el('article', { class: 'card', 'data-side': side }, [
       el('div', { class: 'photos' }, [strip,
-        el('div', { class: 'photo-count', text: l.category }),
-        el('span', { class: 'room-tag', text: 'Living room' }),
         el('span', { class: 'more-tag', text: l.photos.length + ' photos' })]),
-      el('div', { class: 'location' }, [el('span',{text:l.city}),el('span',{text:l.drive+' from USC'})]),
+      el('div', { class: 'location', text: l.city + ' · ' + l.drive.replace(' 00m','') }),
       el('h2', { class: 'label', text: l.label }),
-      el('div', { class: 'where', text: l.distance || (l.category === 'Mountains' ? 'Mountain retreat' : 'Inland retreat') }),
-      el('p', { class: 'description', text: l.description }),
+      el('div', { class: 'where', text: l.distance || l.category }),
+      el('ul', { class: 'highlights' }, l.highlights.map(text => el('li', { text }))),
       el('button', { type: 'button', class: 'btn btn-pick', text: 'Stay here →',
         'aria-label': 'Stay here: ' + l.label, onclick: function () { pick(id, card); } })
     ]);
