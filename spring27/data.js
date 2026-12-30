@@ -1,33 +1,5 @@
 window.LISTINGS = [
   {
-    "id": "s27-1",
-    "label": "Mandalay Beach House",
-    "city": "Oxnard",
-    "drive": "1h 15m",
-    "category": "Beach",
-    "distance": "On the sand",
-    "url": "https://www.vrbo.com/76490?chkin=2027-03-05&chkout=2027-03-07&adults=16",
-    "photos": [
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/v2/10b31c4c.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/b5746587.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/c2952768.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/1b01893a.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/c7979edd_b.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/c552d057.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/77eb22ee.jpg",
-      "https://media.vrbo.com/lodging/35000000/34090000/34087000/34086904/90ac95c2_b.jpg"
-    ],
-    "highlights": [
-      "Wraparound deck",
-      "Fire pit"
-    ],
-    "previewAlt": [
-      "Beachfront façade",
-      "Penthouse lounge",
-      "Deck and fire pit on the sand"
-    ]
-  },
-  {
     "id": "s27-4",
     "label": "Pacific Front Row",
     "city": "Oceanside",
@@ -197,35 +169,6 @@ window.LISTINGS = [
       "Farmhouse among trees",
       "Living room and kitchen",
       "Outdoor table and deck"
-    ]
-  },
-  {
-    "id": "s27-20",
-    "label": "Juniper Lodge",
-    "city": "Big Bear Lake",
-    "drive": "2h",
-    "category": "Mountains",
-    "distance": "",
-    "url": "https://www.airbnb.com/rooms/1506401383511435570",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/e9e0f78f-13ea-4453-9f42-26043354f181.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/37a61fa2-00e9-4724-8af0-d6e8fbe59927.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/d69b6adf-0811-409a-9cc3-bd5c3bcfaad7.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/5e29cada-397f-494f-ab20-b41fc5160853.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/fd0a1c1f-23b3-45cb-9493-6cb1d694da1d.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/2a213ac1-7ffb-42dc-8c4a-63117dc08173.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/7a068f14-1eb9-4d34-b8f1-844b026eec1c.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-1506401383511435570/original/38ba83c1-91c4-45bb-a459-95a19ee439be.jpeg"
-    ],
-    "highlights": [
-      "Hot tub",
-      "Batting cage",
-      "Fire pit"
-    ],
-    "previewAlt": [
-      "Hot tub among the pines",
-      "Lodge living room",
-      "Lodge entrance at dusk"
     ]
   },
   {
