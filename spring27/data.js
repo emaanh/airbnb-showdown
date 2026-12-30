@@ -28,34 +28,6 @@ window.LISTINGS = [
     ]
   },
   {
-    "id": "s27-3",
-    "label": "The Viewpoint",
-    "city": "San Diego",
-    "drive": "2h",
-    "category": "Beach",
-    "distance": "~0.3 mi to beach",
-    "url": "https://www.airbnb.com/rooms/777637748922093638",
-    "photos": [
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/feff5ba2-9105-4a07-a0ab-61208ca9aa51.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/5f600d9b-3ba9-47ee-bdbc-777619729405.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/9b5e6efc-8344-4cdb-94c3-efff21436fe6.jpeg",
-      "https://a0.muscache.com/im/pictures/hosting/Hosting-777637748922093638/original/dd531d52-e511-4d83-9ab7-21759a02d8cf.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/f5ac04d7-09b5-45fb-a504-24e3ad986f93.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/a5726e68-8de5-441c-bc5e-825982e2049b.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/2f7403a5-3e71-4a4d-94ac-a15bb61621e7.jpeg",
-      "https://a0.muscache.com/im/pictures/miso/Hosting-777637748922093638/original/00725688-d6c5-4dcd-a827-f54b55635910.jpeg"
-    ],
-    "highlights": [
-      "Sand volleyball",
-      "Rooftop fire pit"
-    ],
-    "previewAlt": [
-      "Rooftop fire pit at sunset",
-      "Living room with facing sofas",
-      "House and roof deck at dusk"
-    ]
-  },
-  {
     "id": "s27-4",
     "label": "Pacific Front Row",
     "city": "Oceanside",

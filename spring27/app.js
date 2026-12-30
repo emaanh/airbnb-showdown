@@ -253,7 +253,8 @@
     save('spring27.voter', state.voter);
     var key = state.voter.toLowerCase();
     state.milestoneShown = load('spring27.milestone.' + key, false);
-    state.history = load(histKey(), []);
+    function activePair(v) { return BY_ID[v.left] && BY_ID[v.right]; }
+    state.history = load(histKey(), []).filter(activePair);
     $('join-btn').disabled = true;
     $('join-btn').textContent = 'Loading…';
     state.session = load('spring27.session.' + key, '') || uuid();
@@ -265,7 +266,7 @@
       pendingQueue().forEach(function (p) {
         if (p.session === state.session && p.action === 'undo') merged.delete(p.vote_id);
       });
-      state.history = Array.from(merged.values());
+      state.history = Array.from(merged.values()).filter(activePair);
       save(histKey(), state.history);
     }).catch(function () { /* offline or not configured: keep local history */ }).then(function () {
       $('join-btn').disabled = false;
