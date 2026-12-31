@@ -24,7 +24,7 @@
   }
 
   var state = {
-    voter: load('spring27.voter', ''),
+    voter: load('spring27final.voter', ''),
     history: [],          // [{vote_id, left, right, winner}]
     current: null,        // {left, right}
     session: '',
@@ -32,8 +32,8 @@
     busy: false
   };
 
-  function histKey() { return 'spring27.history.' + state.voter.toLowerCase(); }
-  function pendingQueue() { return load('spring27.pending', []); }
+  function histKey() { return 'spring27final.history.' + state.voter.toLowerCase(); }
+  function pendingQueue() { return load('spring27final.pending', []); }
 
   // ---- networking ----
   function post(payload) {
@@ -51,7 +51,7 @@
     var q = pendingQueue();
     payload.session = state.session;
     q.push(payload);
-    save('spring27.pending', q);
+    save('spring27final.pending', q);
     return flush();
   }
   var flushing = false;
@@ -64,7 +64,7 @@
     var item = q[0];
     return post(item).then(function () {
       var rest = pendingQueue().slice(1);
-      save('spring27.pending', rest);
+      save('spring27final.pending', rest);
       flushing = false;
       if (rest.length) return flush();
       $('sync').textContent = '';
@@ -188,7 +188,7 @@
 
   function goToNext() {
     state.current = nextPair();
-    save('spring27.current.' + state.voter.toLowerCase(), state.current);
+    save('spring27final.current.' + state.voter.toLowerCase(), state.current);
     renderMatch();
     show('match');
   }
@@ -223,7 +223,7 @@
       state.busy = false;
       if (state.history.length === MIN && !state.milestoneShown) {
         state.milestoneShown = true;
-        save('spring27.milestone.' + state.voter.toLowerCase(), true);
+        save('spring27final.milestone.' + state.voter.toLowerCase(), true);
         show('milestone');
       } else if (state.history.length >= MAX) {
         finish();
@@ -238,27 +238,27 @@
     var last = state.history.pop();
     if (state.history.length < MIN) {
       state.milestoneShown = false;
-      save('spring27.milestone.' + state.voter.toLowerCase(), false);
+      save('spring27final.milestone.' + state.voter.toLowerCase(), false);
     }
     save(histKey(), state.history);
     send({ action: 'undo', vote_id: last.vote_id, voter: state.voter });
     state.current = { left: last.left, right: last.right };
     renderMatch();
     show('match');
-    save('spring27.current.' + state.voter.toLowerCase(), state.current);
+    save('spring27final.current.' + state.voter.toLowerCase(), state.current);
   }
 
   function start(name) {
     state.voter = name.trim().replace(/\s+/g, ' ');
-    save('spring27.voter', state.voter);
+    save('spring27final.voter', state.voter);
     var key = state.voter.toLowerCase();
-    state.milestoneShown = load('spring27.milestone.' + key, false);
+    state.milestoneShown = load('spring27final.milestone.' + key, false);
     function activePair(v) { return BY_ID[v.left] && BY_ID[v.right]; }
     state.history = load(histKey(), []).filter(activePair);
     $('join-btn').disabled = true;
     $('join-btn').textContent = 'Loading…';
-    state.session = load('spring27.session.' + key, '') || uuid();
-    save('spring27.session.' + key, state.session);
+    state.session = load('spring27final.session.' + key, '') || uuid();
+    save('spring27final.session.' + key, state.session);
     // Pending local votes not yet sent are kept; server history wins otherwise.
     fetchHistory(state.voter).then(function (votes) {
       var merged = new Map(votes.map(function (v) { return [v.vote_id,v]; }));
@@ -273,7 +273,7 @@
       $('join-btn').textContent = 'Start';
       if (state.history.length >= MIN) state.milestoneShown = true;
       if (state.history.length >= MAX) { finish(); return; }
-      var saved = load('spring27.current.' + key, null);
+      var saved = load('spring27final.current.' + key, null);
       if (saved && BY_ID[saved.left] && BY_ID[saved.right] && !state.history.some(function (h) { return pairKey(h.left, h.right) === pairKey(saved.left, saved.right); })) {
         state.current = saved;
         renderMatch();
@@ -424,7 +424,7 @@
   });
   if (state.voter) {
     $('voter-name').value = state.voter;
-    var prior = load('spring27.history.' + state.voter.toLowerCase(), []);
+    var prior = load('spring27final.history.' + state.voter.toLowerCase(), []);
     if (prior.length) {
       $('join-hint').hidden = false;
       $('join-hint').textContent = 'Welcome back. You\'ve made ' + prior.length + ' pick' + (prior.length === 1 ? '' : 's') + ' so far.';
