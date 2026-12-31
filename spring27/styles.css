@@ -150,7 +150,7 @@ a { color: var(--ink); }
   .strip button:first-child {grid-row:span 2}
   .label {grid-area:name;font-size:clamp(21px,6.55vw,30px);align-self:end}
   .location {grid-area:meta;margin:0;font-size:12px;font-weight:500;letter-spacing:0}
-  .location::after {content:" · " attr(data-setting)}
+  .location:not([data-setting=""])::after {content:" · " attr(data-setting)}
   .highlights {grid-area:tags;margin:2px 0 0;gap:5px}
   .highlights li {font-size:12px;padding:4px 8px}
   .btn-pick {grid-area:vote;align-self:center;height:44px;margin:0;padding:0 15px;font-size:14px;touch-action:manipulation}
@@ -180,3 +180,18 @@ a { color: var(--ink); }
   .location {font-variant-numeric:tabular-nums}
 }
 .question:focus {outline:none}
+
+.beach-badge {
+  position:absolute; top:10px; left:10px; pointer-events:none;
+  display:flex; align-items:center; gap:6px; padding:6px 11px;
+  background:#fff; color:#006375; border-radius:999px;
+  font-size:14px; font-weight:750; line-height:1.2;
+  box-shadow:0 1px 5px #001a3240;
+}
+.beach-badge::before {
+  content:""; width:18px; height:15px;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16' fill='none' stroke='%23007e93' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 5q3-4 6 0t6 0t6 0M1 11q3-4 6 0t6 0t6 0'/%3E%3C/svg%3E");
+}
+@media(max-width:600px) {
+  .beach-badge { top:7px; left:7px; font-size:12px; padding:5px 9px; gap:5px }
+}

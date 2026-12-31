@@ -143,7 +143,14 @@
     return n;
   }
 
+  function beachLabel(listing) {
+    if (listing.category !== 'Beach' && listing.category !== 'Near beach') return '';
+    var miles = listing.distance.split(' · ')[1];
+    return miles ? 'Beach ≈ ' + miles + ' away' : 'Beachfront';
+  }
+
   function renderCard(id, side) {
+    var beach = beachLabel(BY_ID[id]);
     var l = BY_ID[id];
     var strip = el('div', { class: 'strip' });
     var SHOWN = 3;
@@ -157,10 +164,10 @@
       strip.appendChild(tile);
     });
     var card = el('article', { class: 'card', 'data-side': side }, [
-      el('div', { class: 'photos' }, [strip]),
-      el('div', { class: 'location', 'data-setting': l.distance.split(' · ')[0] || l.category, text: l.city + ' · ' + l.drive.replace(' 00m','') }),
+      el('div', { class: 'photos' }, [strip, beach && el('span', { class: 'beach-badge', text: beach })]),
+      el('div', { class: 'location', 'data-setting': beach ? '' : l.distance.split(' · ')[0] || l.category, text: l.city + ' · ' + l.drive.replace(' 00m','') }),
       el('h2', { class: 'label', text: l.label }),
-      el('div', { class: 'where', text: l.distance || l.category }),
+      !beach && el('div', { class: 'where', text: l.distance || l.category }),
       el('ul', { class: 'highlights' }, l.highlights.map(text => el('li', { text }))),
       el('button', { type: 'button', class: 'btn btn-pick', text: 'Stay here',
         'aria-label': 'Stay here: ' + l.label, onclick: function () { pick(id, card); } })
@@ -313,7 +320,7 @@
   function openGallery(listing, startIndex, cardEl) {
     gallery.listing = listing; gallery.card = cardEl; gallery.lastFocus = document.activeElement;
     $('gallery-title').textContent = listing.label;
-    $('gallery-where').textContent = listing.city + ' · ' + listing.drive + ' from USC · ' + listing.photos.length + ' photos';
+    $('gallery-where').textContent = listing.city + ' · ' + (beachLabel(listing) ? beachLabel(listing) + (listing.distance.includes(' mi') ? ' (straight line)' : '') + ' · ' : '') + listing.drive + ' from USC · ' + listing.photos.length + ' photos';
     $('gallery-pick').hidden = !cardEl;
     var m = $('masonry');
     m.innerHTML = '';
