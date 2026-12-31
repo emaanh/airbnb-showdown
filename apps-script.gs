@@ -6,6 +6,12 @@ function reply(value) {
   return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
 }
 function doGet(e) {
+  if (e.parameter.results === '1') {
+    var rankings = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Rankings');
+    var standings = rankings.getRange(2, 3, rankings.getLastRow() - 1, 3).getValues()
+      .map(function(r){return {id:r[0], wins:r[1], losses:r[2]};});
+    return reply({ok:true, standings:standings});
+  }
   if (!e.parameter.session) return reply({ok:true,season:'spring27',rows:authorizeSpring() > 0});
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Votes');
   var votes = sheet.getDataRange().getDisplayValues().slice(1)

@@ -9,10 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://a0.muscache.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="styles.css?v=s27drive18">
+<link rel="stylesheet" href="styles.css?v=s27results1">
 </head>
 <body>
 
+<nav class="tabs" aria-label="Showdown">
+  <a href="#vote" id="vote-tab">Vote</a>
+  <a href="#results" id="results-tab">Results</a>
+</nav>
+<section id="standings" class="screen" hidden>
+  <div class="board-title">
+    <h1 class="display">Group results</h1>
+    <p id="board-status" role="status"></p>
+    <button class="btn-text" id="reload-board" type="button">Refresh</button>
+  </div>
+  <div id="podium"></div>
+  <div id="remaining"></div>
+  <p class="hint">Ranked by win rate, including bonus picks. Ties share rank. Only matchups between current homes count.</p>
+</section>
+<main id="voting">
 <!-- Join -->
 <section id="screen-join" class="screen screen-narrow" hidden>
   <div class="collage" id="collage"></div>
@@ -70,10 +85,11 @@
   <button type="button" class="btn-text undo-last">Undo last pick</button>
 </section>
 
+</main>
 <!-- Photo gallery (masonry) -->
 <div class="gallery" id="gallery" hidden role="dialog" aria-modal="true" aria-labelledby="gallery-title">
   <header class="gallery-head">
-    <button type="button" class="icon-btn" id="gallery-close" aria-label="Back to matchup">
+    <button type="button" class="icon-btn" id="gallery-close" aria-label="Close gallery">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
     </button>
     <div class="gallery-title-wrap">
@@ -109,9 +125,9 @@
 
 <div id="sync" role="status"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="config.js?v=s27drive18"></script>
-<script src="data.js?v=s27drive18"></script>
-<script src="ranker.js?v=s27drive18"></script>
-<script src="app.js?v=s27drive18"></script>
+<script src="config.js?v=s27results1"></script>
+<script src="data.js?v=s27results1"></script>
+<script src="ranker.js?v=s27results1"></script>
+<script src="app.js?v=s27results1"></script>
 </body>
 </html>

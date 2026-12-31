@@ -443,6 +443,63 @@
     $('join-btn').textContent = 'Preview matchups';
     $('voter-name').value = 'Guest';
   } else if (!API) { $('join-btn').disabled = true; $('join-btn').textContent = 'Voting opens soon'; }
+  // Group results are independent of the current voter's matchup and personal picks.
+  function standingCard(row, podium) {
+    var home = BY_ID[row.id];
+    var title = el('a', {class:'home-link', href:home.url, target:'_blank', rel:'noopener noreferrer',
+      text:home.label, 'aria-label':home.label + ' — open listing in a new tab'});
+    var photo = el('button', {class:'board-photo', type:'button', 'aria-label':'See photos of ' + home.label,
+      onclick:()=>openGallery(home,0,null)}, [
+      el('img',{src:photoUrl(home.photos[0],podium ? 720 : 480),alt:'',loading:podium ? 'eager':'lazy'})
+    ]);
+    var badge = el('span',{class:'place',text:row.rank || '–',
+      'aria-label':row.rank ? 'Rank ' + row.rank : 'Unranked'});
+    var rate = row.rate < 0 ? '—' : Number((row.rate*100).toFixed(1)) + '%';
+    return el('article',{class:podium ? 'leader':'standing','data-rank':row.rank},[
+      badge, photo, el('div',{class:'home-info'},[title,el('div',{text:home.city})]),
+      el('div',{class:'record'},[el('strong',{text:rate}),el('div',{text:row.wins+'W · '+row.losses+'L'})])
+    ]);
+  }
+
+  async function loadBoard() {
+    if ($('reload-board').disabled) return;
+    $('reload-board').disabled = true;
+    $('board-status').textContent = 'Updating results…';
+    try {
+      var response = await fetch(window.CONFIG.APPS_SCRIPT_URL+'?results=1',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+      var data = await response.json();
+      var rows = data.standings;
+      if (!data.ok || rows.length !== LISTINGS.length || new Set(rows.map(r=>r.id)).size !== rows.length ||
+          rows.some(r=>!BY_ID[r.id] || !Number.isInteger(r.wins) || !Number.isInteger(r.losses))) throw Error();
+      rows.forEach(r=>{ r.rate = r.wins+r.losses ? r.wins/(r.wins+r.losses) : -1; });
+      rows.sort((a,b)=>b.rate-a.rate || b.wins-a.wins || BY_ID[a.id].label.localeCompare(BY_ID[b.id].label));
+      rows.forEach((r,i)=>{ r.rank = r.rate < 0 ? 0 : i && rows[i-1].rate === r.rate ? rows[i-1].rank : i+1; });
+      var leaders = rows.filter(r=>r.rank && r.rank<=3);
+      $('podium').classList.toggle('trio',leaders.length===3 && leaders[1].rank===2 && leaders[2].rank===3);
+      $('podium').replaceChildren(...leaders.map(r=>standingCard(r,true)));
+      $('remaining').replaceChildren(...rows.slice(leaders.length).map(r=>standingCard(r,false)));
+      $('board-status').textContent = rows.length+' homes · '+rows.reduce((sum,r)=>sum+r.wins,0)+' matchups';
+    } catch (err) {
+      $('board-status').textContent = 'Couldn’t update results. Try Refresh.';
+    } finally {
+      $('reload-board').disabled = false;
+    }
+  }
+
+  function switchTab() {
+    var results = location.hash === '#results';
+    if (!$('viewer').hidden) closeViewer();
+    if (!$('gallery').hidden) closeGallery();
+    $('voting').hidden = results;
+    $('standings').hidden = !results;
+    $('results-tab').setAttribute('aria-current',results ? 'page':'false');
+    $('vote-tab').setAttribute('aria-current',results ? 'false':'page');
+    window.scrollTo(0,0);
+    if (results) loadBoard();
+  }
+  $('reload-board').addEventListener('click',loadBoard);
+  window.addEventListener('hashchange',switchTab);
   show('join');
+  switchTab();
   flush();
 })();
